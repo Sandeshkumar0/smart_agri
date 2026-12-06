@@ -11,6 +11,44 @@
 ## Base URL
 `http://localhost:8000/api`
 
+## Health and dependency diagnostics
+
+`GET /api/health` reports service availability and optional dependency configuration without returning secrets or connection details.
+
+Example request:
+
+```bash
+curl http://localhost:8000/api/health
+```
+
+Example response:
+
+```json
+{
+  "status": "ok",
+  "service": "smart-agri-api",
+  "dependencies": {
+    "database": {
+      "status": "available",
+      "mode": "json"
+    },
+    "weather": {
+      "status": "not_configured",
+      "providers": {
+        "openweather": false,
+        "weatherbit": false,
+        "indianWeather": false
+      }
+    },
+    "gemini": {
+      "status": "not_configured"
+    }
+  }
+}
+```
+
+The `database.mode` value is `postgres` when PostgreSQL is active or `json` when the backend is using its local JSON fallback.
+
 ## Routes
 - `GET /api/health`
 - `POST /api/auth/demo-login`
